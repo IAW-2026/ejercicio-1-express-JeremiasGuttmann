@@ -1,23 +1,13 @@
 const express = require('express');
 const app = express();
+const port = 3000;
 
-// Middleware
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-// Ruta raíz
-app.get('/', (req, res) => {
-  res.send('Hola mundo!');
+// Ruta raiz que pide la consigna:
+app.get('/',(req,res) => {
+    res.send('Hola Mundo.'); //Respuesta que vera el usuario.
 });
 
-// Middleware básico para manejo de errores
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ error: '¡Algo salió mal!' });
+// Puerto de escucha del servidor:
+app.listen(port, () => {
+  console.log(`Servidor corriendo en http://localhost:${port}`);
 });
-
-// Iniciar servidor
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor ejecutándose en el puerto ${PORT}`);
-}); 
