@@ -1,16 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8"> <!--define la codificación de caracteres del documento como UTF-8, lo que permite mostrar caracteres especiales y acentos correctamente.-->
+    <link rel="stylesheet" href="style.css"> <!--enlaza el archivo CSS externo llamado "style.css" para aplicar estilos a la página.-->
+    <title>Ejercicio 4 - Guttmann Jeremias </title> <!--establece el título de la página que se muestra en la pestaña del navegador.-->
 </head>
 <body>
-
-    <nav>
-        <a href="/">Inicio</a> |
-        <a href="/acerca">Acerca de</a> |
-        <a href="/contacto">Contacto</a>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-link">Inicio</a> |
+            <a href="/acerca" class="nav-link">Acerca de</a> |
+            <a href="/contacto" class="nav-link">Contacto</a>
+        </div>
     </nav>
-
-    <h1>¡Bienvenido a la pagina Principal!</h1>
+    <div class="container">
+        <header>
+            <h1>¡Bienvenido a la pagina Principal!</h1>
+        </header>
+        
+        <main class="content">
+            <section class="card">
+                <h2>Sobre este Servidor</h2>
+                <p>Este es el ejercicio 4 de Aplicaciones Web.</p>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 - Jeremias Guttmann</p>
+        </footer>
+    </div>
 </body>
 </html>
