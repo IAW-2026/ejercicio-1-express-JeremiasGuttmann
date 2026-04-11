@@ -3,15 +3,61 @@ const app = express();
 const port = 3000;
 const path = require('path');
 
-// Middleware para servir archivos estáticos desde la carpeta 'public'
-app.use(express.static('public')); 
+//midelware para procesar datos de formularios:
+app.use(express.urlencoded({ extended: true })); //Permite procesar los datos enviados desde un formulario HTML, como el de contacto, para acceder a ellos en el código.
+
+//Declaro el contador fuera de la ruta para que mantenga su valor entre solicitudes:
+let contadorVisitas = 0;
 
 // Rutas para las páginas:
 
 //Ruta 1:Página de inicio
+//Modifico la ruta de inicio para incrementar el contador cada vez que se accede a la página de inicio:
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  contadorVisitas++; // Incrementa el contador de visitas cada vez que se accede a la página de inicio
+  //Muestro el mensaje
+  console.log(`La página de inicio ha sido visitada ${contadorVisitas} veces.`);
+  res.send(`
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <!--define la codificación de caracteres del documento como UTF-8, lo que permite mostrar caracteres especiales y acentos correctamente.-->
+    <link rel="stylesheet" href="style.css"> <!--enlaza el archivo CSS externo llamado "style.css" para aplicar estilos a la página.-->
+    <title>Ejercicio 4 - Guttmann Jeremias </title> <!--establece el título de la página que se muestra en la pestaña del navegador.-->
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-link">Inicio</a> |
+            <a href="/acerca" class="nav-link">Acerca de</a> |
+            <a href="/contacto" class="nav-link">Contacto</a>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>¡Bienvenido a la pagina Principal!</h1>
+        </header>
+        
+        <main class="content">
+            <section class="card">
+                <h2>Sobre este Servidor</h2>
+                <p>Este es el ejercicio 4 de Aplicaciones Web.</p>
+                <p style="margin-top: 20px; font-weight: normal; color: black;">
+                  Has visitado esta página <span style="color: #2980b9;">${contadorVisitas}</span> veces.
+                </p>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 - Jeremias Guttmann</p>
+        </footer>
+    </div>
+</body>
+</html>
+    `);
 });
+
+// Middleware para servir archivos estáticos desde la carpeta 'public'
+app.use(express.static('public')); 
 
 //Ruta 2: Página "Acerca de"
 app.get('/acerca', (req, res) => {
@@ -22,14 +68,6 @@ app.get('/acerca', (req, res) => {
 app.get('/contacto', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'contacto.html'));
 });
-
-// Puerto de escucha del servidor:
-app.listen(port, () => {
-  console.log(`Servidor corriendo en http://localhost:${port}`);
-});
-
-//Middleware para procesar datos de formularios (URL-encoded):
-app.use(express.urlencoded({ extended: true })); //Permite procesar los datos enviados desde un formulario HTML, como el de contacto, para acceder a ellos en el código.
 
 //Ruta Post(Aca llega la información del formulario de contacto):
 app.post('/contacto', (req, res) => {
@@ -45,3 +83,11 @@ app.post('/contacto', (req, res) => {
     </div>
   `);
 });
+
+// Puerto de escucha del servidor:
+app.listen(port, () => {
+  console.log(`Servidor corriendo en http://localhost:${port}`);
+});
+
+
+
