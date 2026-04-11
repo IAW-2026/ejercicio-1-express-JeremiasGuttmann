@@ -102,3 +102,8 @@ h2{
     border-bottom: 2px solid #3498db; /* Agrega un borde inferior al enlace activo */
 }
 
+.btn-enviar{
+    margin-bottom: 25px; /* Agrega espacio debajo del botón de enviar */
+    display: block; /* Hace que el botón se muestre como un bloque para ocupar todo el ancho disponible */
+}
+

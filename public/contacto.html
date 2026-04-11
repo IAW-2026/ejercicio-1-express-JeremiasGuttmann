@@ -20,7 +20,20 @@
         <main class="content">
             <section class="card">
                 <h2>Contáctanos</h2>
-                <p>Si tienes alguna pregunta o deseas ponerte en contacto con nosotros, puedes hacerlo a traves de los siguientes canales:</p>
+                <form action="/contacto" method="POST">
+                    <div style="margin-bottom: 15px;">
+                        <label  for="Nombre">Nombre:</label><br>
+                        <input type="text" id="nombre" name="nombre" required style="width: 100%; padding: 8px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="Mensaje">Mensaje:</label><br>
+                        <textarea id="mensaje" name="mensaje" required style="width: 100%; padding: 8px;"></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar" style="background-color:#2c3350;color: white;padding: 10px 20px;border: none;border-radius: 4px;cursor: pointer;">
+                        Enviar Mensaje
+                    </button>
+                </form>
+                <p>Si quieres contactarnos por otros medios, puedes hacerlo a traves de los siguientes canales:</p>
                 <ul>
                     <li>Instagram: <a href="https://instagram.com" class="social-link">@nuestraempresa</a></li>
                     <li>Facebook: <a href="https://facebook.com" class="social-link">Nuestra Empresa</a></li>
