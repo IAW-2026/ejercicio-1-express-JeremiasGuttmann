@@ -8,6 +8,7 @@ app.use(express.urlencoded({ extended: true })); //Permite procesar los datos en
 
 //Declaro el contador fuera de la ruta para que mantenga su valor entre solicitudes:
 let contadorVisitas = 0;
+let mensajes = [];
 
 // Rutas para las páginas:
 
@@ -31,7 +32,8 @@ app.get('/', (req, res) => {
             <a href="/" class="nav-link">Inicio</a> |
             <a href="/acerca" class="nav-link">Acerca de</a> |
             <a href="/contacto" class="nav-link">Contacto</a> |
-            <a href="/encuesta" class="nav-link">Encuesta</a>
+            <a href="/encuesta" class="nav-link">Encuesta</a> |
+            <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a>
         </div>
     </nav>
     <div class="container">
@@ -57,6 +59,57 @@ app.get('/', (req, res) => {
     `);
 });
 
+//Ruta 5: Muro de mensajes
+app.get('/mensajes-enviados', (req, res) => {
+    const listaHtml = mensajes.map(m => `<li>${m}</li>`).join('');
+    
+    res.send(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <link rel="stylesheet" href="style.css"> <title>Muro de Mensajes</title>
+        </head>
+        <body>
+            <nav class="navbar">
+                <div class="nav-container">
+                    <a href="/" class="nav-link">Inicio</a> |
+                    <a href="/acerca" class="nav-link">Acerca de</a> |
+                    <a href="/contacto" class="nav-link">Contacto</a> |
+                    <a href="/encuesta" class="nav-link">Encuesta</a> |
+                    <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a>
+                </div>
+            </nav>
+            <div class="container">
+              <header>
+                <h1>Muro de Mensajes</h1>
+              </header>
+              <main class="content">
+                <section class="card">
+                <h2>Muro de Mensajes</h2>
+                  <form action="/mensajes-enviados" method="POST">
+                      <input type="text" name="mensaje" placeholder="Escribe algo..." required style="width: 70%; padding: 8px;">
+                      <br><br>
+                      <button type="submit" class="btn-enviar" style="background-color:#2c3350;color: white;padding: 10px 20px;border: none;border-radius: 4px;cursor: pointer;">
+                        Publicar
+                      </button>
+                  </form>
+                  <hr>
+                  <h3>Mensajes anteriores:</h3>
+                    <ul>
+                        ${listaHtml || '<li>Aún no hay mensajes. ¡Sé el primero!</li>'}
+                    </ul>
+                </section>
+              </main>
+              <footer>
+                <p>&copy; 2026 - Jeremias Guttmann</p>
+              </footer>
+            </div>
+        </body>
+        </html>
+    `);
+});
+
 // Middleware para servir archivos estáticos desde la carpeta 'public'
 app.use(express.static('public')); 
 
@@ -68,6 +121,11 @@ app.get('/acerca', (req, res) => {
 //Ruta 3: Página "Contacto"
 app.get('/contacto', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'contacto.html'));
+});
+
+//Ruta 4: Página "Encuesta"
+app.get('/encuesta', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'encuesta.html'));
 });
 
 //Ruta Post(Aca llega la información del formulario de contacto):
@@ -85,11 +143,6 @@ app.post('/contacto', (req, res) => {
   `);
 });
 
-//Ruta 4: Página "Encuesta"
-app.get('/encuesta', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'encuesta.html'));
-});
-
 //Ruta Post(Aca llega la información del formulario de encuesta):
 app.post('/encuesta', (req, res) => {
   //Extraer los datos del formulario:
@@ -105,7 +158,10 @@ app.post('/encuesta', (req, res) => {
       <nav class="navbar">
         <div class="nav-container">
             <a href="/" class="nav-link">Inicio</a> |
-            <a href="/encuesta" class="nav-link">Volver a votar</a> 
+            <a href="/acerca" class="nav-link">Acerca de</a> |
+            <a href="/contacto" class="nav-link">Contacto</a> |
+            <a href="/encuesta" class="nav-link">Volver a votar</a> |
+            <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a>
         </div>
       </nav>
       <div class="container">
@@ -125,10 +181,17 @@ app.post('/encuesta', (req, res) => {
   `);
 });
 
+app.post('/mensajes-enviados', (req, res) => {
+    const nuevoMensaje = req.body.mensaje;
+    if (nuevoMensaje) {
+        mensajes.push(nuevoMensaje);
+    }
+    // Redirigimos al GET para mostrar la lista actualizada
+    res.redirect('/mensajes-enviados'); 
+});
+
 // Puerto de escucha del servidor:
 app.listen(port, () => {
   console.log(`Servidor corriendo en http://localhost:${port}`);
 });
-
-
 
