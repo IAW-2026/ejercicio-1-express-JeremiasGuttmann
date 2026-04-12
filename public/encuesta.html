@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Ejercicio 4 - Guttmann Jeremias </title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-link">Inicio</a> |
+            <a href="/acerca" class="nav-link">Acerca de</a> |
+            <a href="/contacto" class="nav-link">Contacto</a> |
+            <a href="/encuesta" class="nav-link">Encuesta</a>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>Encuesta de Programación</h1>
+        </header>
+        <main class="content">
+<section class="card">
+    <h2>Encuesta de Programación</h2>
+    <form action="/encuesta" method="POST">
+        <label for="lenguaje">¿Cuál es tu lenguaje de programación favorito?</label><br><br>
+        <select name="lenguaje" id="lenguaje" required style="width: 100%; padding: 8px; margin-bottom: 20px;">
+            <option value="JavaScript">JavaScript</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="Csharp">C#</option>
+            <option value="Ruby">Ruby</option>
+        </select>
+        <button type="submit" class="btn-enviar" style="background-color:#2c3350;color: white;padding: 10px 20px;border: none;border-radius: 4px;cursor: pointer;">
+            Enviar Respuesta
+        </button>
+    </form>
+</section>
+        </main>
+        <footer>
+            <p>&copy; 2026 - Jeremias Guttmann</p>
+        </footer>
+    </div>
+</body>
+</html>

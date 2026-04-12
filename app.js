@@ -30,7 +30,8 @@ app.get('/', (req, res) => {
         <div class="nav-container">
             <a href="/" class="nav-link">Inicio</a> |
             <a href="/acerca" class="nav-link">Acerca de</a> |
-            <a href="/contacto" class="nav-link">Contacto</a>
+            <a href="/contacto" class="nav-link">Contacto</a> |
+            <a href="/encuesta" class="nav-link">Encuesta</a>
         </div>
     </nav>
     <div class="container">
@@ -80,6 +81,46 @@ app.post('/contacto', (req, res) => {
       <p> Hemos recibido tu mensaje: "${mensaje}"</p>
       <br>
       <a href="/contacto">Volver al formulario de contacto</a>
+    </div>
+  `);
+});
+
+//Ruta 4: Página "Encuesta"
+app.get('/encuesta', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'encuesta.html'));
+});
+
+//Ruta Post(Aca llega la información del formulario de encuesta):
+app.post('/encuesta', (req, res) => {
+  //Extraer los datos del formulario:
+  const lenguajeElegido = req.body.lenguaje;//El nombre del campo en el formulario es "lenguaje", por eso accedemos a req.body.lenguaje
+  //Respuesta de un HTLM que muestra los datos recibidos:
+  res.send(`
+    <head>
+      <meta charset="UTF-8">
+      <link rel="stylesheet" href="style.css">
+      <title>Ejercicio 4 - Guttmann Jeremias </title> 
+    </head>
+    <body>
+      <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-link">Inicio</a> |
+            <a href="/encuesta" class="nav-link">Volver a votar</a> 
+        </div>
+      </nav>
+      <div class="container">
+        <header>
+          <h1>Gracias por tu respuesta!</h1>
+        </header>
+        <main class="content">
+          <section class="card">
+            <p> Tu lenguaje de programación favorito es: ${lenguajeElegido}</p>
+          </section>
+        </main>
+        <footer>
+          <p>&copy; 2026 - Jeremias Guttmann</p>
+        </footer>
+      <br>
     </div>
   `);
 });
