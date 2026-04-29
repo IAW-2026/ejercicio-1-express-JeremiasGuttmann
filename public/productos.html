@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Productos</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-link">Inicio</a> |
+            <a href="/acerca" class="nav-link">Acerca de</a> |
+            <a href="/contacto" class="nav-link">Contacto</a> |
+            <a href="/encuesta" class="nav-link">Encuesta</a> |
+            <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
+            <a href="/productos"class="nav-link">Productos</a>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>Catalogo de Productos</h1>
+        </header>
+        <main class="content">
+            <section class="card">
+                <h2>Lista de Productos</h2>
+                <ul id="lista-productos">
+                    <li>Cargando Productos...</li>
+                </ul>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 - Jeremias Guttmann</p>
+        </footer>
+    </div>
+    <script>
+    //Usamos fetch para obtener los productos desde la API
+    fetch('/api/productos')
+        .then(response => response.json()) //Convertimos la respuesta a JSON
+        .then(data => {
+            const lista = document.getElementById('lista-productos');
+            lista.innerHTML = ''; // Limpiar el mensaje de carga
+            data.forEach(prod => {
+                const li = document.createElement('li');
+                li.style.display = "flex";
+                li.style.alignItems = "center";
+                li.style.marginBottom = "15px";
+                li.style.borderBottom = "1px solid #eee";
+                li.style.paddingBottom = "10px";
+
+                li.innerHTML = `
+                <img src="${prod.imagen}" alt="${prod.nombre}" style="width: 80px; height: 80px; object-fit: cover; margin-right: 15px; border-radius: 8px;">
+                <div>
+                    <strong style="display: block; font-size: 1.1rem;">${prod.nombre}</strong>
+                    <span style="color: #85BB65; font-weight: bold;">$${prod.precio}</span>
+                </div>
+                `;
+                lista.appendChild(li);
+            });
+        })
+        .catch(error => {
+            console.error('Error al cargar los productos:', error);
+        });
+    </script>
+</body> 
+</html>

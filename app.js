@@ -9,6 +9,11 @@ app.use(express.urlencoded({ extended: true })); //Permite procesar los datos en
 //Declaro el contador fuera de la ruta para que mantenga su valor entre solicitudes:
 let contadorVisitas = 0;
 let mensajes = [];
+const productos = [
+  { id: 1, nombre: 'Botella de Agua', precio: 1000, imagen: "/img/BotellaAgua.jpg" },
+  { id: 2, nombre: 'Soda', precio: 2000, imagen: "/img/Soda.jpg" },
+  { id: 3, nombre: 'Bidon de Agua', precio: 15000, imagen: "/img/BidonAgua.jpg" }
+];
 
 // Rutas para las páginas:
 
@@ -24,7 +29,7 @@ app.get('/', (req, res) => {
 <head>
     <meta charset="UTF-8"> <!--define la codificación de caracteres del documento como UTF-8, lo que permite mostrar caracteres especiales y acentos correctamente.-->
     <link rel="stylesheet" href="style.css"> <!--enlaza el archivo CSS externo llamado "style.css" para aplicar estilos a la página.-->
-    <title>Ejercicio 4 - Guttmann Jeremias </title> <!--establece el título de la página que se muestra en la pestaña del navegador.-->
+    <title>Inicio</title> <!--establece el título de la página que se muestra en la pestaña del navegador.-->
 </head>
 <body>
     <nav class="navbar">
@@ -33,7 +38,8 @@ app.get('/', (req, res) => {
             <a href="/acerca" class="nav-link">Acerca de</a> |
             <a href="/contacto" class="nav-link">Contacto</a> |
             <a href="/encuesta" class="nav-link">Encuesta</a> |
-            <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a>
+            <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
+            <a href="/productos"class="nav-link">Productos</a>
         </div>
     </nav>
     <div class="container">
@@ -77,7 +83,8 @@ app.get('/mensajes-enviados', (req, res) => {
                     <a href="/acerca" class="nav-link">Acerca de</a> |
                     <a href="/contacto" class="nav-link">Contacto</a> |
                     <a href="/encuesta" class="nav-link">Encuesta</a> |
-                    <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a>
+                    <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
+                    <a href="/productos"class="nav-link">Productos</a>
                 </div>
             </nav>
             <div class="container">
@@ -128,6 +135,11 @@ app.get('/encuesta', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'encuesta.html'));
 });
 
+//Ruta 6: Página "Productos"
+app.get('/productos', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'productos.html'));
+});
+
 //Ruta Post(Aca llega la información del formulario de contacto):
 app.post('/contacto', (req, res) => {
   //Extraer los datos del formulario:
@@ -161,7 +173,8 @@ app.post('/encuesta', (req, res) => {
             <a href="/acerca" class="nav-link">Acerca de</a> |
             <a href="/contacto" class="nav-link">Contacto</a> |
             <a href="/encuesta" class="nav-link">Volver a votar</a> |
-            <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a>
+            <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
+            <a href="/productos"class="nav-link">Productos</a>
         </div>
       </nav>
       <div class="container">
@@ -188,6 +201,11 @@ app.post('/mensajes-enviados', (req, res) => {
     }
     // Redirigimos al GET para mostrar la lista actualizada
     res.redirect('/mensajes-enviados'); 
+});
+
+//Ruta Api que devuelve JSON con la lista de productos:
+app.get('/api/productos', (req, res) => {
+  res.json(productos);
 });
 
 // Puerto de escucha del servidor:
