@@ -5,6 +5,7 @@ const path = require('path');
 
 //midelware para procesar datos de formularios:
 app.use(express.urlencoded({ extended: true })); //Permite procesar los datos enviados desde un formulario HTML, como el de contacto, para acceder a ellos en el código.
+app.use(express.json());
 
 //Declaro el contador fuera de la ruta para que mantenga su valor entre solicitudes:
 let contadorVisitas = 0;
@@ -153,6 +154,18 @@ app.post('/contacto', (req, res) => {
       <a href="/contacto">Volver al formulario de contacto</a>
     </div>
   `);
+});
+
+//Ruta Post (Esta no recarga la página, sino que procesa los datos y muestra una respuesta personalizada):
+app.post('/api/contacto', (req, res) => {
+  const { nombre, email, mensaje } = req.body;
+  if(!nombre || !mensaje) {
+    return res.status(400).json({ success: false, error: 'Faltan datos.' });
+  }
+  res.json({
+    success: true,
+    mensajeServidor: `Gracias por contactarnos, ${nombre}! Hemos recibido tu mensaje: "${mensaje}"`
+  })
 });
 
 //Ruta Post(Aca llega la información del formulario de encuesta):

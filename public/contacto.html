@@ -23,7 +23,52 @@
         <main class="content">
             <section class="card">
                 <h2>Contáctanos</h2>
-                <form action="/contacto" method="POST">
+                    <form id="form-contacto">
+                        <input type="text" id="input-nombre" name="nombre" placeholder="Tu Nombre" required style="width: 100%; padding: 8px; margin-bottom: 10px;">
+                        <textarea id="input-mensaje" name="mensaje" placeholder="Tu Mensaje" required style="width: 100%; padding: 8px; margin-bottom: 10px;"></textarea>
+                        <button type="submit" class="btn-enviar" style="background-color:#2c3350;color: white;padding: 10px 20px;border: none;border-radius: 4px;cursor: pointer;">
+                            Enviar Mensaje  
+                        </button>
+                    </form>
+                    <div id="respuesta-servidor" style="margin-top: 15px; color: green;"></div>
+            </section>
+            <script>
+                const form = document.getElementById('form-contacto');
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault(); // Evita que la pagina se recargue.
+                    const nombre = document.getElementById('input-nombre').value;
+                    const mensaje = document.getElementById('input-mensaje').value;
+                    //Enviamos el mensaje al servidor usando fetch
+                    fetch('/api/contacto', {
+                
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ nombre, mensaje })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        const divRespuesta = document.getElementById('respuesta-servidor');
+                        if (data.success) {
+                            divRespuesta.style.color = 'green';
+                            divRespuesta.innerText = data.mensajeServidor;
+                            form.reset(); // Limpiar el formulario
+                        } else {
+                            divRespuesta.style.color = 'red';
+                            divRespuesta.innerText = data.error || 'Error al enviar el mensaje.';
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Error al enviar el mensaje:', err);
+                        const divRespuesta = document.getElementById('respuesta-servidor');
+                        divRespuesta.style.color = 'red';
+                        divRespuesta.innerText = 'No se pudo enviar el mensaje.';
+                    });
+                });
+            </script>
+
+                <!--form action="/contacto" method="POST">
                     <div style="margin-bottom: 15px;">
                         <label  for="Nombre">Nombre:</label><br>
                         <input type="text" id="nombre" name="nombre" required style="width: 100%; padding: 8px;">
@@ -42,7 +87,7 @@
                     <li>Facebook: <a href="https://facebook.com" class="social-link">Nuestra Empresa</a></li>
                     <li>Twitter: <a href="https://twitter.com" class="social-link">@nuestraempresa</a></li>
                     <li>Email: info@nuestraempresa.com</li>
-                </ul>
+                </ul-->
             </section>
         </main>
         <footer>
