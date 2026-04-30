@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Frases Aleatorias</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-link">Inicio</a> |
+            <a href="/acerca" class="nav-link">Acerca de Nosotros</a> |
+            <a href="/contacto" class="nav-link">Contacto</a> |
+            <a href="/encuesta" class="nav-link">Encuesta</a> |
+            <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
+            <a href="/productos"class="nav-link">Productos</a> |
+            <a href="/frases" class="nav-link">Frases Aleatorias</a>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>Frases Aleatorias</h1>
+        </header>
+        <main class="content">
+            <section class="card">
+                <h2>Generador de Frases</h2>
+                <p id="frase-aleatoria" style="font-size: italic; min-height: 50px;">
+                    Cargando frase...
+                </p>
+                <button id="nueva-frase" class="btn-enviar" style="background-color:#2c3350;color: white;padding: 10px 20px;border: none;border-radius: 4px;cursor: pointer;">
+                    Obtener Nueva Frase
+                </button>
+            </section>
+            <script>
+                const btnFrase = document.getElementById('nueva-frase');
+                const pFrase = document.getElementById('frase-aleatoria');
+                
+                function obtenerFrase() {
+                    fetch('/api/frases')
+                        .then(response => response.json())
+                        .then(data => {
+                            pFrase.innerText = data.frase;
+                        })
+                        .catch(error => {
+                            pFrase.innerText = 'Error al obtener la frase.';
+                            console.error('Error:', error);
+                        });
+                }
+                
+                // Obtener una frase al cargar la página
+                obtenerFrase();
+                
+                // Obtener una nueva frase al hacer clic en el botón
+                btnFrase.addEventListener('click', obtenerFrase);
+            </script>
+        </main>
+        <footer>
+            <p>&copy; 2026 - Jeremias Guttmann</p>  
+        </footer>
+    </div>
+</body>
+</html>

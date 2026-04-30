@@ -16,6 +16,14 @@ const productos = [
   { id: 3, nombre: 'Bidon de Agua', precio: 15000, imagen: "/img/BidonAgua.jpg" }
 ];
 
+const frases = [
+  "¡Bienvenido a nuestro sitio web!",
+  "¡Gracias por visitarnos!",
+  "¡Esperamos que encuentres lo que buscas!",
+  "¡No olvides revisar nuestras ofertas especiales!",
+  "¡Contáctanos si tienes alguna pregunta!"
+];
+
 // Rutas para las páginas:
 
 //Ruta 1:Página de inicio
@@ -36,11 +44,12 @@ app.get('/', (req, res) => {
     <nav class="navbar">
         <div class="nav-container">
             <a href="/" class="nav-link">Inicio</a> |
-            <a href="/acerca" class="nav-link">Acerca de</a> |
+            <a href="/acerca" class="nav-link">Acerca de Nosotros</a> |
             <a href="/contacto" class="nav-link">Contacto</a> |
             <a href="/encuesta" class="nav-link">Encuesta</a> |
             <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
-            <a href="/productos"class="nav-link">Productos</a>
+            <a href="/productos"class="nav-link">Productos</a> |
+            <a href="/frases" class="nav-link">Frases Aleatorias</a>
         </div>
     </nav>
     <div class="container">
@@ -81,11 +90,12 @@ app.get('/mensajes-enviados', (req, res) => {
             <nav class="navbar">
                 <div class="nav-container">
                     <a href="/" class="nav-link">Inicio</a> |
-                    <a href="/acerca" class="nav-link">Acerca de</a> |
+                    <a href="/acerca" class="nav-link">Acerca de Nosotros</a> |
                     <a href="/contacto" class="nav-link">Contacto</a> |
                     <a href="/encuesta" class="nav-link">Encuesta</a> |
                     <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
-                    <a href="/productos"class="nav-link">Productos</a>
+                    <a href="/productos"class="nav-link">Productos</a> |
+                    <a href="/frases" class="nav-link">Frases Aleatorias</a>
                 </div>
             </nav>
             <div class="container">
@@ -141,6 +151,17 @@ app.get('/productos', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'productos.html'));
 });
 
+//Ruta 7: Página "Frases Aleatorias"
+app.get('/frases', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'frases.html'));
+});
+
+//Ruta 8: API de frases aleatorias
+app.get('/api/frases', (req, res) => {
+  const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+  res.json({ frase: fraseAleatoria });
+});
+
 //Ruta Post(Aca llega la información del formulario de contacto):
 app.post('/contacto', (req, res) => {
   //Extraer los datos del formulario:
@@ -183,11 +204,12 @@ app.post('/encuesta', (req, res) => {
       <nav class="navbar">
         <div class="nav-container">
             <a href="/" class="nav-link">Inicio</a> |
-            <a href="/acerca" class="nav-link">Acerca de</a> |
+            <a href="/acerca" class="nav-link">Acerca de Nosotros</a> |
             <a href="/contacto" class="nav-link">Contacto</a> |
             <a href="/encuesta" class="nav-link">Volver a votar</a> |
             <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
-            <a href="/productos"class="nav-link">Productos</a>
+            <a href="/productos"class="nav-link">Productos</a> |
+            <a href="/frases" class="nav-link">Frases Aleatorias</a>
         </div>
       </nav>
       <div class="container">

@@ -73,7 +73,8 @@ h2{
 
 /* Estilos para los enlaces de navegación */
 .nav-container{
-    max-width: 800px; /* Establece un ancho máximo para el contenedor de navegación */
+    max-width: 2000px; /* Establece un ancho máximo para el contenedor de navegación */
+    max-height: 2000px; /* Establece una altura máxima para el contenedor de navegación */
     margin: 0 auto; /* Centra el contenedor de navegación horizontalmente */
     display: flex; /* Utiliza flexbox para organizar los enlaces de navegación */
     justify-content: center; /* Centra los enlaces de navegación horizontalmente */
