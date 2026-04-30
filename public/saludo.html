@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Saludo</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-link">Inicio</a> |
+            <a href="/acerca" class="nav-link">Acerca de Nosotros</a> |
+            <a href="/contacto" class="nav-link">Contacto</a> |
+            <a href="/encuesta" class="nav-link">Encuesta</a> |
+            <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
+            <a href="/productos"class="nav-link">Productos</a> |
+            <a href="/frases" class="nav-link">Frases Aleatorias</a> |
+            <a href="/saludo" class="nav-link">Saludo</a>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>Saludo Personalizado</h1>
+        </header>
+        <main class="content">
+            <section class="card">
+                <h2>Ingresa tu nombre para recibir un saludo personalizado</h2>
+                <form id="saludo-form" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    <button type="submit" class="btn-enviar" style="background-color:#2c3350;color: white;padding: 10px 20px;border: none;border-radius: 4px;cursor: pointer;">
+                        Saludar
+                    </button>
+                </form>
+                <p id="mensaje-saludo" style="margin-top: 20px; font-size: 18px; color: #333;"></p>
+            </section>
+            <script>
+                const form = document.getElementById('saludo-form');
+                const mensajeSaludo = document.getElementById('mensaje-saludo');
+                
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault(); // Evita que el formulario se envíe de forma tradicional
+                    
+                    const nombreInput = document.getElementById('nombre');
+                    const nombre = nombreInput.value.trim();
+                    
+                    if(nombre === '') {
+                        mensajeSaludo.textContent = 'Por favor, ingresa un nombre.';
+                        return;
+                    }
+                    
+                    fetch('/saludo', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ nombre })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if(data.error) {
+                            mensajeSaludo.textContent = data.error;
+                        } else {
+                            mensajeSaludo.textContent = data.mensaje;
+                        }
+                    })
+                    .catch(error => {
+                        mensajeSaludo.textContent = 'Error al enviar el saludo.';
+                        console.error('Error:', error);
+                    });
+                });
+            </script>
+        </main>
+    <footer>
+        <p>&copy; 2026 - Jeremias Guttmann</p>  
+    </footer>
+</body>
+</html>

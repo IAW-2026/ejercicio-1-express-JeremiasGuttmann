@@ -49,7 +49,8 @@ app.get('/', (req, res) => {
             <a href="/encuesta" class="nav-link">Encuesta</a> |
             <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
             <a href="/productos"class="nav-link">Productos</a> |
-            <a href="/frases" class="nav-link">Frases Aleatorias</a>
+            <a href="/frases" class="nav-link">Frases Aleatorias</a> |
+            <a href="/saludo" class="nav-link">Saludo</a>
         </div>
     </nav>
     <div class="container">
@@ -95,7 +96,8 @@ app.get('/mensajes-enviados', (req, res) => {
                     <a href="/encuesta" class="nav-link">Encuesta</a> |
                     <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
                     <a href="/productos"class="nav-link">Productos</a> |
-                    <a href="/frases" class="nav-link">Frases Aleatorias</a>
+                    <a href="/frases" class="nav-link">Frases Aleatorias</a> |
+                    <a href="/saludo" class="nav-link">Saludo</a>
                 </div>
             </nav>
             <div class="container">
@@ -162,6 +164,20 @@ app.get('/api/frases', (req, res) => {
   res.json({ frase: fraseAleatoria });
 });
 
+//Ruta 9: Saludo - Servir formulario
+app.get('/saludo', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'saludo.html'));
+});
+
+//Ruta 9b: Saludo - Recibir nombre por POST
+app.post('/saludo', (req, res) => {
+  const { nombre } = req.body; // Extraigo el nombre del cuerpo de la solicitud POST
+  if(!nombre || nombre.trim() === ''){
+    return res.status(400).json({ error: 'Por favor, ingresa un nombre' });
+  }
+  res.json({ mensaje: `¡Hola, ${nombre}! Bienvenido a nuestro sitio web.` });
+});
+
 //Ruta Post(Aca llega la información del formulario de contacto):
 app.post('/contacto', (req, res) => {
   //Extraer los datos del formulario:
@@ -209,7 +225,8 @@ app.post('/encuesta', (req, res) => {
             <a href="/encuesta" class="nav-link">Volver a votar</a> |
             <a href="/mensajes-enviados" class="nav-link">Muro de Mensajes</a> |
             <a href="/productos"class="nav-link">Productos</a> |
-            <a href="/frases" class="nav-link">Frases Aleatorias</a>
+            <a href="/frases" class="nav-link">Frases Aleatorias</a> |
+            <a href="/saludo" class="nav-link">Saludo</a>
         </div>
       </nav>
       <div class="container">
